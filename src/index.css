@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: "Cormorant Garamond", "Songti SC", "Noto Serif SC", Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f2efe9;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-technical {
+  font-family: var(--font-mono);
+}
+
+@keyframes editorial-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-editorial-reveal {
+  animation: editorial-reveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shutter-veil {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-shutter-veil {
+  animation: shutter-veil 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Precision optical vernier range slider */
+.flora-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 28px;
+  margin: 0;
+}
+
+.flora-slider:focus {
+  outline: none;
+}
+
+.flora-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: transparent;
+}
+
+.flora-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 8px;
+  height: 18px;
+  margin-top: -8px;
+  border-radius: 1.5px;
+  background: currentColor;
+  border: none;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flora-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.15, 1.12);
+}
+
+.flora-slider::-moz-range-track {
+  height: 2px;
+  background: transparent;
+}
+
+.flora-slider::-moz-range-thumb {
+  width: 8px;
+  height: 18px;
+  border-radius: 1.5px;
+  background: currentColor;
+  border: none;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flora-slider:hover::-moz-range-thumb {
+  transform: scale(1.15, 1.12);
+}
